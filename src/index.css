@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Elegant & Sophisticated Orange Palette */
+  --brand-primary: #f97316;       /* Bright orange for active states */
+  --brand-primary-rgb: 249, 115, 22;
+  --brand-accent: #ea580c;        /* Professional deep orange/rust */
+  --brand-accent-rgb: 234, 88, 12;
+  --brand-light: #ffedd5;         /* Soft warm amber highlight */
+  --brand-gradient: linear-gradient(135deg, #f97316 0%, #d97706 50%, #b45309 100%);
+  --brand-glow: 0 0 20px rgba(249, 115, 22, 0.25);
+  
+  /* Rich Professional Dark Theme Backdrops */
+  --bg-deep: #090d16;             /* Premium dark space */
+  --bg-card: rgba(18, 25, 41, 0.7); /* Translucent glass card background */
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(249, 115, 22, 0.5);
+  
+  /* Text Styles */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-inverse: #ffffff;
+  
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base resets & layout rules */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(217, 119, 6, 0.06) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(249, 115, 22, 0.2);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(249, 115, 22, 0.05);
+}
+
+/* Custom transitions and interactive states */
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom interactive input fields */
+.form-control-custom {
+  background: rgba(10, 15, 26, 0.6);
+  border: 1px solid var(--border-glass);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.form-control-custom:focus {
+  background: rgba(10, 15, 26, 0.85);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+  outline: none;
+  color: #ffffff;
+}
+
+.form-control-custom::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
