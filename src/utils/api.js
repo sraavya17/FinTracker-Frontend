@@ -51,4 +51,40 @@ export const authService = {
   }
 };
 
+// User profile helper services
+export const userService = {
+  getProfile: async () => {
+    const response = await apiClient.get('/api/user/profile');
+    return response.data;
+  },
+  
+  updateProfile: async (name, preferredCurrency) => {
+    const response = await apiClient.patch('/api/user/profile', { name, preferredCurrency });
+    return response.data;
+  }
+};
+
+// Account management helper services
+export const accountService = {
+  getAccounts: async () => {
+    const response = await apiClient.get('/api/accounts');
+    return response.data;
+  },
+  
+  createAccount: async (accountName, accountType, initialBalance) => {
+    const response = await apiClient.post('/api/accounts', { accountName, accountType, initialBalance });
+    return response.data;
+  },
+  
+  deactivateAccount: async (accountId) => {
+    const response = await apiClient.patch(`/api/accounts/${accountId}/deactivate`);
+    return response.data;
+  },
+  
+  transfer: async (fromAccountId, toAccountId, amount, note) => {
+    const response = await apiClient.post('/api/accounts/transfer', { fromAccountId, toAccountId, amount, note });
+    return response.data;
+  }
+};
+
 export default apiClient;

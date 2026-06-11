@@ -104,7 +104,7 @@ const Register = ({ onToggleAuth, showToast }) => {
   return (
     <div className="auth-container glass-panel animate-fade-in text-center">
       <h2 className="brand-title">Create Account</h2>
-      <p className="brand-subtitle">Start tracking and optimizing your net worth today</p>
+      <p className="brand-subtitle">Start tracking and optimizing your Finances today</p>
 
       <form onSubmit={handleSubmit} noValidate>
         {/* Full Name Field */}
