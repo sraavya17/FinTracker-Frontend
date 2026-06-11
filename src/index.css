@@ -18,7 +18,7 @@
   
   /* Text Styles */
   --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
+  --text-muted: #fffffa;
   --text-inverse: #ffffff;
   
   --font-heading: 'Outfit', 'Inter', sans-serif;
@@ -109,7 +109,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .form-control-custom::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(246, 238, 238, 0.35);
 }
 
 /* Custom Navbar Styling */

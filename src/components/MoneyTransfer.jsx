@@ -149,7 +149,7 @@ const MoneyTransfer = ({ accounts, user, onRefreshAccounts, showToast, setActive
               required
               disabled={isLoading}
             >
-              <option value="">-- Select Source Account --</option>
+              <option value="">Select Source Account</option>
               {accounts.map(acc => (
                 <option key={acc.accountId} value={acc.accountId}>
                   {acc.accountName} ({getAccountTypeLabel(acc.accountType)}) - {formatCurrency(acc.balance, user?.preferredCurrency)}
@@ -173,7 +173,7 @@ const MoneyTransfer = ({ accounts, user, onRefreshAccounts, showToast, setActive
               required
               disabled={isLoading}
             >
-              <option value="">-- Select Destination Account --</option>
+              <option value="">Select Destination Account</option>
               {accounts
                 .filter(acc => acc.accountId !== Number(fromAccountId))
                 .map(acc => (
@@ -208,7 +208,7 @@ const MoneyTransfer = ({ accounts, user, onRefreshAccounts, showToast, setActive
 
           {/* Note */}
           <div className="mb-4">
-            <label className="form-label-custom-title">Note / Description (Optional)</label>
+            <label className="form-label-custom-title">Note (Optional)</label>
             <input
               type="text"
               className="form-control form-control-custom"
@@ -228,7 +228,7 @@ const MoneyTransfer = ({ accounts, user, onRefreshAccounts, showToast, setActive
           >
             {isLoading ? 'Executing Transfer...' : (
               <>
-                <Send size={18} /> Execute Transfer
+                <Send size={18} /> Transfer
               </>
             )}
           </button>

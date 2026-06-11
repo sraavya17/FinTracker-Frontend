@@ -97,7 +97,7 @@ const AccountManager = ({ accounts, user, onRefreshAccounts, showToast }) => {
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div>
           <h2 className="section-title">Financial Accounts</h2>
-          <p className="section-subtitle">Manage your bank accounts, credit cards, and digital wallets</p>
+          <p className="section-subtitle">Manage your bank accounts, credit cards, digital wallets and cash</p>
         </div>
         <button 
           onClick={() => setShowAddModal(true)} 
@@ -197,7 +197,7 @@ const AccountManager = ({ accounts, user, onRefreshAccounts, showToast }) => {
                 <div className="mb-3">
                   <label className="form-label-custom-title">Initial Balance</label>
                   <div className="input-group">
-                    <span className="input-group-text bg-dark border-secondary text-muted" style={{ borderRadius: '10px 0 0 10px' }}>
+                    <span className="input-group-text bg-dark border-secondary text-main" style={{ borderRadius: '10px 0 0 10px' }}>
                       {user?.preferredCurrency || 'INR'}
                     </span>
                     <input

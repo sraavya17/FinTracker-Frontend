@@ -123,7 +123,7 @@ function App() {
                 <h1 className="mb-2 font-weight-bold" style={{ fontSize: '2.5rem', letterSpacing: '-0.02em' }}>
                   Hello, <span style={{ color: 'var(--brand-primary)' }}>{user.name}</span>!
                 </h1>
-                <p className="text-muted mb-5" style={{ fontSize: '1.05rem' }}>
+                <p className="text-main mb-5" style={{ fontSize: '1.05rem' }}>
                   Here is a secure summary of your personal finances today.
                 </p>
 
@@ -132,37 +132,24 @@ function App() {
                   <div className="col-md-4">
                     <div className="glass-panel p-4" style={{ borderRadius: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
                       <TrendingUp className="mb-3" style={{ color: '#10b981' }} size={28} />
-                      <h6 className="text-muted text-uppercase small font-weight-bold">Net Balance</h6>
+                      <h6 className="text-main text-uppercase small font-weight-bold">Net Balance</h6>
                       <h3 className="m-0 font-weight-bold">{formatCurrency(netBalance, user.preferredCurrency)}</h3>
                     </div>
                   </div>
                   <div className="col-md-4">
                     <div className="glass-panel p-4" style={{ borderRadius: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
                       <CreditCard className="mb-3" style={{ color: 'var(--brand-primary)' }} size={28} />
-                      <h6 className="text-muted text-uppercase small font-weight-bold">Accounts</h6>
+                      <h6 className="text-main text-uppercase small font-weight-bold">Accounts</h6>
                       <h3 className="m-0 font-weight-bold">{accounts.length} Active</h3>
                     </div>
                   </div>
                   <div className="col-md-4">
                     <div className="glass-panel p-4" style={{ borderRadius: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
                       <ShieldCheck className="mb-3" style={{ color: '#f59e0b' }} size={28} />
-                      <h6 className="text-muted text-uppercase small font-weight-bold">Financial Health</h6>
+                      <h6 className="text-main text-uppercase small font-weight-bold">Financial Health</h6>
                       <h3 className="m-0 font-weight-bold">{accounts.length > 0 ? 'Good' : 'Add Accounts'}</h3>
                     </div>
                   </div>
-                </div>
-
-                <div 
-                  className="alert alert-success border-0 py-3 px-4 d-flex align-items-center justify-content-center gap-2 mb-0" 
-                  style={{ 
-                    borderRadius: '12px', 
-                    background: 'rgba(16, 185, 129, 0.08)',
-                    color: '#34d399',
-                    border: '1px solid rgba(16, 185, 129, 0.15)'
-                  }}
-                >
-                  <ShieldCheck size={18} />
-                  <span>Authenticated securely via Spring Boot JWT Token. Session is active.</span>
                 </div>
               </div>
             )}

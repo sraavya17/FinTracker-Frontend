@@ -70,7 +70,8 @@ const Navbar = ({ user, activeTab, setActiveTab, onLogout, onUpdateUser, showToa
           </span>
         </div>
 
-        <div className="navbar-tabs">
+        <div className="navbar-right">
+          <div className="navbar-tabs">
           <button 
             className={`navbar-tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => setActiveTab('dashboard')}
@@ -89,9 +90,7 @@ const Navbar = ({ user, activeTab, setActiveTab, onLogout, onUpdateUser, showToa
           >
             Transfer Money
           </button>
-        </div>
-
-        <div className="navbar-right">
+          </div>
           <div className="profile-avatar-container">
             <button 
               className="profile-avatar-btn"
